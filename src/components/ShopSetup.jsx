@@ -5,6 +5,7 @@ import { Text, View, StyleSheet, TouchableOpacity, TextInput} from 'react-native
 
 export default function ShopSetup() {
     const [chairs, setChairs] = useState (3)
+    const [ businessType, setBusinessType] = useState ('Barbershop')
     
 
     return (
@@ -19,7 +20,7 @@ export default function ShopSetup() {
 
             <Text style={styles.previewText}>BARBERSHOP</Text>
             <Text style={[styles.previewText, styles.shopName]}>Marlowe Barber Co.</Text>
-            <Text style={styles.previewText}>📍214 Hollis St . 3 chairs</Text>
+            <Text style={styles.previewText}>📍 214 Hollis St . 3 chairs</Text>
           </View>
 
 
@@ -38,30 +39,34 @@ export default function ShopSetup() {
 
           <View style={styles.businessOptions}>
 
-         <TouchableOpacity style={[styles.businessButton, styles.businessButtonSelected]}>
+         <TouchableOpacity 
+         onPress={() => setBusinessType('Barbershop')} style={[styles.businessButton, businessType === 'Barbershop' && styles.businessButtonSelected,]}>
 
-            <Text style={styles.businessButtonSelectedText}>Barbershop</Text>
+            <Text style={businessType === 'Barbershop' && styles.businessButtonSelectedText}>Barbershop</Text>
          </TouchableOpacity>
 
 
 
-         <TouchableOpacity style={styles.businessButton}>
+         <TouchableOpacity 
+         onPress={() => setBusinessType('Hair Salon')} style={[styles.businessButton, businessType === 'Hair Salon' && styles.businessButtonSelected,]}>
 
-            <Text> Hair Salon</Text>
+            <Text style={businessType === 'Hair Salon' && styles.businessButtonSelectedText}> Hair Salon</Text>
          </TouchableOpacity>
 
 
-         <TouchableOpacity style={styles.businessButton}>
+         <TouchableOpacity 
+         onPress={() => setBusinessType('Nail Studio')} style={[styles.businessButton, businessType  === 'Nail Studio' && styles.businessButtonSelected,]}>
 
-            <Text>Nail studio</Text>
+            <Text style={businessType === 'Nail Studio' && styles.businessButtonSelectedText}>Nail studio</Text>
          </TouchableOpacity>
 
          </View>
 
 
 
-         <TouchableOpacity style={styles.businessButton}>
-            <Text>Beauty & spa</Text>
+         <TouchableOpacity 
+         onPress={() => setBusinessType('Beauty & spa')} style={[styles.businessButton, businessType === 'Beauty & spa' && styles.businessButtonSelected,]}>
+            <Text style={businessType === 'Beauty & spa' && styles.businessButtonSelectedText}>Beauty & spa</Text>
          </TouchableOpacity>
 
 
@@ -201,6 +206,7 @@ const styles = StyleSheet.create ({
     chairControls: {
         flexDirection: 'row',
         alignItems: 'center',
+        fontWeight: 'bold',
         gap: 16,
     },
     nextButton: {

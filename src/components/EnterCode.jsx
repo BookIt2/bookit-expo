@@ -48,7 +48,10 @@ export default function EnterCode(){
                     activeOpacity={1}
                     onPress={() => inputRef.current?.focus()}>
 
-                        <Text style={styles.digit}>{code[position]}</Text>
+                        <Text style={[styles.digit, position === code.length && styles.activeDigit,]}>
+                              {code[position]}
+                        </Text>
+                      
                         
                     </TouchableOpacity>
 
@@ -134,6 +137,12 @@ const styles = StyleSheet.create({
     changeNumber: {
         color: '#59121a'
     },
+
+    digit: {
+        fontSize: 28,
+        fontWeight: 'bold',
+        color: '#171717',
+    }
 
  
     
